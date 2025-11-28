@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@base layer {
+  * {
+    @apply font-sans;
+  }
+}
