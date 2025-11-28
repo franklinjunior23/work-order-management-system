@@ -34,7 +34,6 @@ export const CustomSelect = <T extends string>({
 
   const selectedOption = options.find((option) => option.value === value);
 
-  // Cerrar dropdown al hacer click fuera
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -50,7 +49,6 @@ export const CustomSelect = <T extends string>({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Manejar navegación con teclado
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -108,7 +106,6 @@ export const CustomSelect = <T extends string>({
     }
   };
 
-  // Clases basadas en el tamaño
   const sizeClasses = {
     sm: "px-3 py-1.5 text-sm",
     md: "px-4 py-2 text-sm",
@@ -120,7 +117,6 @@ export const CustomSelect = <T extends string>({
       ref={selectRef}
       className={`relative inline-block w-full ${className}`}
     >
-      {/* Trigger Button */}
       <button
         type="button"
         onClick={toggleDropdown}
@@ -192,7 +188,7 @@ export const CustomSelect = <T extends string>({
                   aria-selected={isSelected}
                 >
                   {option.icon && (
-                    <option.icon className="w-4 h-4 flex-shrink-0" />
+                    <option.icon className="w-4 h-4 shrink-0" />
                   )}
                   <span className="truncate">{option.label}</span>
                   {isSelected && (

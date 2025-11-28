@@ -9,7 +9,7 @@ import {
 
 interface OrderSlaceState {
   orders: IOrder[];
-  selectedOrder: IOrder | null; // <-- nuevo campo
+  selectedOrder: IOrder | null;
 
   fetchLoading: boolean;
   fetchError: string | null;

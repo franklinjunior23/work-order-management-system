@@ -7,14 +7,12 @@ interface HistoryProps {
 }
 export type StatusKey = keyof typeof OrderStatusLabels;
 
-const keys = Object.keys(OrderStatusLabels) as StatusKey[]; // ✅ casteamos a StatusKey[]
+const keys = Object.keys(OrderStatusLabels) as StatusKey[];
 
 export default function History({ data }: HistoryProps) {
   function translateOrderStatus(text: string): string {
-    // Iteramos por cada key
     let translated = text;
     for (const key of keys) {
-      // Creamos un regex para reemplazar todas las ocurrencias
       const regex = new RegExp(`\\b${key}\\b`, "g");
       translated = translated.replace(
         regex,

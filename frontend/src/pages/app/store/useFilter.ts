@@ -1,4 +1,3 @@
-// store/ordersFilters.ts
 import { create } from "zustand";
 
 interface FiltersState {
