@@ -1,86 +1,255 @@
-📁 1. Generar el cliente de Prisma
-pnpm prisma generate
+# 🚀 Backend - Sistema de Órdenes de Servicio
 
-Genera el cliente de Prisma (@prisma/client) basado en el archivo schema.prisma.
+API REST construida con **Express.js**, **TypeScript**, **Prisma ORM** y **PostgreSQL** para la gestión de órdenes de servicio técnico.
 
-Se debe ejecutar cuando:
+## 📋 Tabla de Contenidos
 
-Se modifica el schema.prisma
+- [Características](#características)
+- [Tecnologías](#tecnologías)
+- [Requisitos Previos](#requisitos-previos)
+- [Instalación](#instalación)
+- [Configuración](#configuración)
+- [Scripts Disponibles](#scripts-disponibles)
+- [Endpoints API](#endpoints-api)
+- [Base de Datos](#base-de-datos)
 
-Se instala Prisma o después de migraciones
+## ✨ Características
 
-🛠 2. Crear y aplicar migraciones durante el desarrollo
-pnpm prisma migrate dev
+- 🔧 **Gestión de Órdenes**: CRUD completo para órdenes de servicio
+- 👥 **Gestión de Técnicos**: Asignación y administración de técnicos
+- 📊 **Estados y Prioridades**: Sistema de seguimiento de estados y prioridades
+- 🗃️ **Historial**: Registro completo de cambios en las órdenes
+- 🔒 **Validación**: Validación robusta con Zod
+- 📱 **API REST**: Endpoints bien estructurados y documentados
 
-Crea una nueva migración basada en los cambios del schema.prisma y la aplica automáticamente a la base de datos.
+## 🛠️ Tecnologías
 
-Este comando:
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Lenguaje**: TypeScript
+- **Base de Datos**: PostgreSQL
+- **ORM**: Prisma
+- **Validación**: Zod
+- **Middleware**: CORS, Morgan
+- **Containerización**: Docker Compose
 
-Genera una migración en /prisma/migrations
+## 📋 Requisitos Previos
 
-Actualiza la base de datos en desarrollo
+Necesitas tener instalado uno de los siguientes:
 
-Vuelve a generar el cliente Prisma
+### Opción 1: Instalación Local
+- [Node.js](https://nodejs.org/) (v18 o superior)
+- [pnpm](https://pnpm.io/) (recomendado) o npm
+- [PostgreSQL](https://www.postgresql.org/) (v12 o superior)
 
-Uso típico cada vez que cambias el modelo:
+### Opción 2: Con Docker (Recomendado)
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [pnpm](https://pnpm.io/) o npm
 
-pnpm prisma migrate dev --name cambia-lo-que-hice
+## 🚀 Instalación
 
-🧪 3. Sincronizar el esquema sin migraciones
-pnpm prisma db push
+### 1. Clonar el repositorio
+```bash
+cd backend
+```
 
-Sincroniza el esquema del proyecto con la base de datos sin crear migraciones.
+### 2. Instalar dependencias
+```bash
+pnpm install
+```
 
-Útil para:
+### 3. Configurar variables de entorno
+Copia el archivo de ejemplo y configura las variables:
 
-Prototipos
+```bash
+cp .env.example .env
+```
 
-Desarrollo rápido
+### 4. Levantar la base de datos
 
-Bases temporales
+#### Opción A: Con Docker (Recomendado)
+```bash
+docker-compose up -d
+```
 
-⚠ No recomendado para producción.
+#### Opción B: PostgreSQL Local
+Asegúrate de tener PostgreSQL corriendo localmente con los datos de conexión configurados en `.env`
 
-🔁 4. Reiniciar la base de datos
+### 5. Configurar Prisma y Base de Datos
+```bash
+# Generar cliente de Prisma y ejecutar migraciones
+pnpm run prisma:dev
+
+# Poblar la base de datos con datos iniciales
+pnpm run prisma:seed
+```
+
+### 6. Iniciar el servidor
+```bash
+pnpm run dev
+```
+
+¡El servidor estará corriendo en `http://localhost:3000`! 🎉
+
+## ⚙️ Configuración
+
+### Archivo `.env`
+Crea un archivo `.env` en la raíz del proyecto con las siguientes variables:
+
+```env
+# Configuración del Servidor
+PORT=3000
+NODE_ENV=development
+
+# Base de Datos PostgreSQL
+DATABASE_URL="postgresql://admin:admin123@localhost:5432/mydb"
+
+# Si usas Docker Compose, usa la configuración por defecto:
+# DATABASE_URL="postgresql://admin:admin123@localhost:5432/mydb"
+
+# Para PostgreSQL local, ajusta según tu configuración:
+# DATABASE_URL="postgresql://tu_usuario:tu_password@localhost:5432/tu_database"
+```
+
+### Docker Compose
+El archivo `docker-compose.yml` ya está configurado con:
+- **Usuario**: admin
+- **Contraseña**: admin123
+- **Base de Datos**: mydb
+- **Puerto**: 5432
+
+## 📜 Scripts Disponibles
+
+```bash
+# Desarrollo
+pnpm run dev          # Inicia el servidor en modo desarrollo con hot reload
+
+# Construcción
+pnpm run build        # Compila TypeScript a JavaScript
+pnpm run start        # Inicia el servidor en producción
+
+# Prisma
+pnpm run prisma:dev       # Genera cliente + migra + actualiza DB
+pnpm run prisma:generate  # Genera solo el cliente de Prisma
+pnpm run prisma:migrate   # Ejecuta migraciones pendientes
+pnpm run prisma:studio    # Abre Prisma Studio (interfaz visual)
+pnpm run prisma:seed      # Pobla la DB con datos de prueba
+
+# Base de datos
+docker-compose up -d      # Levanta PostgreSQL en Docker
+docker-compose down       # Detiene y elimina containers
+```
+
+## 🌐 Endpoints API
+
+### Órdenes (`/api/order`)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| `GET` | `/api/order` | Obtener todas las órdenes |
+| `POST` | `/api/order` | Crear nueva orden |
+| `GET` | `/api/order/:id` | Obtener orden por ID |
+| `PUT` | `/api/order/:id/status` | Actualizar el estado de la orden |
+
+### Técnicos (`/api/technician`)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| `GET` | `/api/technician` | Obtener todos los técnicos |
+
+### Ejemplo de Request - Crear Orden
+
+```json
+POST /api/order
+{
+  "title": "Reparación de laptop",
+  "description": "Laptop Dell con pantalla rota",
+  "client": "Juan Pérez",
+  "priority": "high",
+  "technicianId": 1
+}
+```
+
+## 🗃️ Base de Datos
+
+### Modelos Principales
+
+- **Order**: Órdenes de servicio
+- **Technician**: Técnicos disponibles
+- **OrderHistory**: Historial de cambios
+
+### Estados de Orden
+- `pending` - Pendiente
+- `in_progress` - En progreso
+- `completed` - Completada
+- `canceled` - Cancelada
+
+### Prioridades
+- `low` - Baja
+- `medium` - Media
+- `high` - Alta
+- `urgent` - Urgente
+
+### Acceder a Prisma Studio
+```bash
+pnpm run prisma:studio
+```
+Abrirá una interfaz web en `http://localhost:5555` para visualizar y editar datos.
+
+## 🔧 Solución de Problemas
+
+### Error de conexión a PostgreSQL
+```bash
+# Verifica que Docker esté corriendo
+docker-compose ps
+
+# Reinicia los containers
+docker-compose down && docker-compose up -d
+
+# Verifica los logs
+docker-compose logs postgres
+```
+
+### Error de migraciones
+```bash
+# Resetea la base de datos (⚠️ CUIDADO: Elimina todos los datos)
 pnpm prisma migrate reset
 
-Reinicia la base de datos completa:
+# Luego ejecuta
+pnpm run prisma:dev
+```
 
-Elimina todas las tablas
+### Puerto ocupado
+```bash
+# Cambia el puerto en .env
+PORT=3001
 
-Ejecuta todas las migraciones desde cero
+# O mata el proceso que usa el puerto 3000
+lsof -ti:3000 | xargs kill -9
+```
 
-Corre seeds si existen
+## 📁 Estructura del Proyecto
 
-Agrega --force para evitar preguntas:
+```
+backend/
+├── src/
+│   ├── config/          # Configuraciones
+│   ├── generated/       # Código generado por Prisma
+│   ├── middlewares/     # Middlewares de Express
+│   ├── modules/         # Módulos de la aplicación
+│   │   ├── order/       # Lógica de órdenes
+│   │   └── technician/  # Lógica de técnicos
+│   ├── utils/           # Utilidades
+│   └── index.ts         # Punto de entrada
+├── prisma/
+│   ├── migrations/      # Migraciones de DB
+│   ├── seeds/           # Datos iniciales
+│   └── schema.prisma    # Esquema de la DB
+├── docker-compose.yml   # Configuración de Docker
+└── README.md           # Este archivo
+```
 
-pnpm prisma migrate reset --force
+---
 
-🔍 5. Explorar la base de datos visualmente
-pnpm prisma studio
-
-Abre una interfaz gráfica para ver y editar los datos en la base de datos.
-
-Ideal para validar que el backend está guardando bien la información.
-
-🚀 6. Aplicar migraciones en producción
-pnpm prisma migrate deploy
-
-Aplica todas las migraciones pendientes en un entorno de producción.
-
-No crea migraciones nuevas, solo ejecuta las que existen.
-
-🌱 7. Ejecutar seeds
-pnpm prisma db seed
-
-Corre el archivo configurado como semilla (prisma/seed.ts o .js).
-
-Sirve para insertar datos iniciales:
-
-Usuarios
-
-Estados
-
-Roles
-
-Datos de prueba
+🎯 ** Revisa los logs o abre un issue.
