@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { getOrders } from "../redux/order/orderThunks";
-import { useAppDispatch } from "../redux";
 import OrderViewData from "./app/components/view-type";
 import Header from "./app/components/header";
 import DialogDetails from "./app/components/dialog-details";
+import Hero from "./app/components/hero";
 import { getTechnicians } from "../redux/technician/technicianThunks";
-import ButtonCreate from "./app/components/dialog-create";
+import { getOrders } from "../redux/order/orderThunks";
+import { useAppDispatch } from "../redux";
 
 export default function PageDashboard() {
   const dispatch = useAppDispatch();
@@ -16,16 +16,13 @@ export default function PageDashboard() {
   }, [dispatch]);
 
   return (
-    <main className="p-4 container mx-auto">
-      <header className=" justify-between items-center mb-5 sm:flex ">
-        <h2 className="text-3xl font-semibold">Órdenes de Servicio</h2>
-        <div className="mt-5 sm:mt-0">
-          <ButtonCreate />
+    <main className="p-5 max-w-7xl mx-auto">
+      <Hero />
+      <section className="mt-10">
+        <Header />
+        <div className="mt-5">
+          <OrderViewData />
         </div>
-      </header>
-      <Header />
-      <section className="mt-3">
-        <OrderViewData />
       </section>
       <DialogDetails />
     </main>

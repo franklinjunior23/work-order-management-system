@@ -1,17 +1,16 @@
 import { useState } from "react";
-import { IOrderPriority } from "../../../types/models/order";
-
-import { Input } from "../../../components/ui/input";
-import Textarea from "../../../components/ui/textarea";
-import { Select } from "../../../components/ui/select";
-import Button from "../../../components/ui/button";
-import { useAppDispatch, useAppSelector } from "../../../redux";
-import { createOrder } from "../../../redux/order/orderThunks";
+import { IOrderPriority } from "@/types/models/order";
+import Textarea from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
+import Button from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { OrderPriorityLabels } from "@/constants/order";
+import { useAppDispatch, useAppSelector } from "@/redux";
+import { createOrder } from "@/redux/order/orderThunks";
 import {
   createOrderSchema,
   type CreateOrderInput,
-} from "../schema/create-order-schema";
-import { OrderPriorityLabels } from "../../../constants/order";
+} from "../../schema/create-order-schema";
 
 type PriorityType = keyof typeof IOrderPriority;
 

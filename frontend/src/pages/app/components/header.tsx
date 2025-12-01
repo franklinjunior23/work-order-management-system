@@ -1,9 +1,9 @@
 import SelectView from "./view-selector";
-import { Select } from "../../../components/ui/select";
-import { Input } from "../../../components/ui/input";
 import { useFilters } from "../store/useFilter";
 import { statusOptions } from "../constants/status-filter";
-import type { OrderStatusLabels } from "../../../constants/order";
+import type { OrderStatusLabels } from "@/constants/order";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
 
 type StatusType = keyof typeof OrderStatusLabels;
 type StatusOptionValue = StatusType | null;

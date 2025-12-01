@@ -1,10 +1,10 @@
-import type { Request, Response } from "express";
 import orderRepository from "./order.repository";
 import historyRepository from "./history.order.repository";
-import { BAD_REQUEST, CREATED, OK } from "../../utils/http-status";
-import type z from "zod";
+import type { Request, Response } from "express";
 import type { createOrderSchema } from "./order.validator";
 import techinicianRepository from "../technician/techinician.repository";
+import { OK, BAD_REQUEST, CREATED } from "@/utils/http-status";
+import type z from "zod";
 
 // GET /orders controller
 export const getOrdersController = async (req: Request, res: Response) => {
@@ -12,6 +12,7 @@ export const getOrdersController = async (req: Request, res: Response) => {
   res.status(OK).json(orders);
 };
 
+// GET /orders/:id controller
 export const getOrderFindByIdController = async (
   req: Request,
   res: Response
@@ -78,13 +79,13 @@ export const updateOrderStatusController = async (
     throw new Error("Orden no encontrada");
   }
 
-  const updatedOrder = await orderRepository.updateOrder(Number(id), {
-    status,
-  });
-
   await historyRepository.createHistoryOrder({
     orderId: Number(id),
     event: `El estado de la orden fue cambiado a: ${status}`,
+  });
+
+  const updatedOrder = await orderRepository.updateOrder(Number(id), {
+    status,
   });
 
   if (!updatedOrder) {

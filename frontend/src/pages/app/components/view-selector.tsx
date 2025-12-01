@@ -1,4 +1,4 @@
-import { Select } from "../../../components/ui/select";
+import { Select } from "@/components/ui/select";
 import { viewModes } from "../constants/view-modes";
 import useViewMode from "../store/useViewMode";
 

@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "../../../../redux";
 import { useFilters } from "../../store/useFilter";
-import LabelStatus from "../label/status";
-import PriorityLabel from "../label/priority";
-import TechnicianLabel from "../label/technician";
 import { getOrderById } from "../../../../redux/order/orderThunks";
+import PriorityLabel from "@/components/order/label/priority";
+import TechnicianLabel from "@/components/order/label/technician";
+import LabelStatus from "@/components/order/label/status";
 
 export default function ListCard() {
   const { orders } = useAppSelector((state) => state.orders);
@@ -32,18 +32,18 @@ export default function ListCard() {
           onClick={() => handleOpenOrder(order.id)}
         >
           <header className="flex justify-between items-center ">
-            <h3 className="text-lg font-semibold mb-2">fffffd
+            <h3 className="text-lg font-semibold mb-2">
               #{order.id} {order.title}
             </h3>
-            <PriorityLabel priority={order.priority} />
+            <PriorityLabel value={order.priority} />
           </header>
           <p className="text-sm text-gray-600 mb-1">{order.client}</p>
           <div className="p-2 bg-gray-100 mt-3 rounded-lg ">
             <h5 className="font-semibold mb-1 text-sm">Tecnico Asignado</h5>
-            <TechnicianLabel {...order.technician} />
+            <TechnicianLabel value={order.technician} />
           </div>
           <hr className="text-gray-300 my-4" />
-          <LabelStatus status={order.status} />
+          <LabelStatus value={order.status} />
         </div>
       ))}
     </ul>

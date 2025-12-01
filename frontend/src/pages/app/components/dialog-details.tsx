@@ -2,17 +2,16 @@ import { formatDate } from "date-fns";
 import { ModalDialog } from "../../../components/ui/modal";
 import { useAppDispatch, useAppSelector } from "../../../redux";
 import { clearSelectedOrder } from "../../../redux/order/ordersSlice";
-import ChangeStatus from "./change-status";
+import ChangeStatus from "./buttons/change-status";
 import History from "./history";
-import LabelStatus from "./label/status";
-import TechnicianLabel from "./label/technician";
+import LabelStatus from "@/components/order/label/status";
+import TechnicianLabel from "@/components/order/label/technician";
 
 export default function DialogDetails() {
   const dispatch = useAppDispatch();
   const { selectedOrder } = useAppSelector((state) => state.orders);
   if (!selectedOrder) return null;
 
-  console.log("Selected Order:", selectedOrder);
   return (
     <ModalDialog
       isOpen={!!selectedOrder}
@@ -54,12 +53,12 @@ export default function DialogDetails() {
                 <ul className="flex justify-between ">
                   <div>
                     <h5>Estado Actual</h5>
-                    <LabelStatus status={selectedOrder.status} />
+                    <LabelStatus value={selectedOrder.status} />
                   </div>
                   <div>
                     <h5>Tecnico Asignado</h5>
                     <span>
-                      <TechnicianLabel {...selectedOrder.technician} />
+                      <TechnicianLabel value={selectedOrder.technician} />
                     </span>
                   </div>
                 </ul>

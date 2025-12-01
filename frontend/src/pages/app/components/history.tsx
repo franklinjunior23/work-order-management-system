@@ -1,6 +1,6 @@
+import { OrderStatusLabels } from "@/constants/order";
+import type { IOrderHistory } from "@/types/models/order";
 import { formatDate } from "date-fns";
-import { OrderStatusLabels } from "../../../constants/order";
-import type { IOrderHistory } from "../../../types/models/order";
 
 interface HistoryProps {
   data: IOrderHistory[];

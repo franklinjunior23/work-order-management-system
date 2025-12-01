@@ -31,21 +31,21 @@ interface TableCellProps {
 }
 
 export const Table = ({ children, className = "" }: TableProps) => (
-  <div className="overflow-x-auto rounded-lg border border-gray-200 shadow-sm pb-2">
+  <div className="overflow-x-auto rounded-lg pb-2">
     <table className={`w-full min-w-max ${className}`}>{children}</table>
   </div>
 );
 
 export const TableHeader = ({ children }: TableHeaderProps) => (
-  <thead className="bg-gray-200 border-b border-gray-200">{children}</thead>
+  <thead className="border-b border-gray-200">{children}</thead>
 );
 
 export const TableBody = ({ children }: TableBodyProps) => (
-  <tbody className="divide-y divide-gray-200 bg-white">{children}</tbody>
+  <tbody className="bg-white">{children}</tbody>
 );
 
 export const TableRow = ({ children, className = "" }: TableRowProps) => (
-  <tr className={`hover:bg-gray-50 transition-colors ${className}`}>
+  <tr className={`hover:bg-gray-50 transition-colors  ${className}`}>
     {children}
   </tr>
 );
@@ -64,7 +64,7 @@ export const TableCell = ({
   colSpan,
 }: TableCellProps) => (
   <td
-    className={`px-2 py-2 whitespace-nowrap text-sm text-gray-900 ${className}`}
+    className={`px-2 py-2.5 whitespace-nowrap text-sm text-gray-900 ${className}`}
     colSpan={colSpan}
   >
     {children}

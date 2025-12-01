@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 import { Plus } from "lucide-react";
-import Button from "../../../components/ui/button";
-import { ModalDialog } from "../../../components/ui/modal";
-import FormOrder from "./form-order";
+import Button from "../../../../components/ui/button";
+import { ModalDialog } from "../../../../components/ui/modal";
+import FormOrder from "../form/form-order";
 
 
 export default function ButtonCreate() {

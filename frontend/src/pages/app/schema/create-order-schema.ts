@@ -1,5 +1,6 @@
+import { IOrderPriority } from "@/types/models/order";
 import { z } from "zod";
-import { IOrderPriority } from "../../../types/models/order";
+
 export const createOrderSchema = z.object({
   title: z.string().min(3, "El título debe tener al menos 3 caracteres"),
   description: z

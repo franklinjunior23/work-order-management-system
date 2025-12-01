@@ -133,10 +133,9 @@ dispatch(getOrders());
 - **Listar órdenes** con tabla responsive
 - **Crear órdenes** con formulario validado
 - **Editar órdenes** con actualización en tiempo real
-- **Eliminar órdenes** con confirmación
 
 ### 🔍 Búsqueda y Filtros
-- **Búsqueda por texto** en título y descripción
+- **Búsqueda por texto** en cliente
 - **Filtro por estado** (Pendiente, En Progreso, Completada, Cancelada)
 ### 📊 Visualización
 - **Vista de tarjetas** para móviles
@@ -162,18 +161,4 @@ pnpm run build
 ### Preview Local
 ```bash
 pnpm run preview
-```
-
-## 🔍 Debugging y Desarrollo
-
-
-### Logging
-```typescript
-// En desarrollo
-console.log('Debug info:', data);
-
-// Con variable de entorno
-if (import.meta.env.VITE_DEBUG) {
-  console.log('Debug mode enabled');
-}
 ```

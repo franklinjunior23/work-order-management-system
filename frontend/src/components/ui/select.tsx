@@ -131,7 +131,7 @@ export const Select = <T extends string | number | null>({
       >
         <span className="flex items-center gap-1.5">
           {selectedOption?.icon ? (
-            <selectedOption.icon className={`size-5 text-gray-700`} />
+            <selectedOption.icon className={`size-6 text-gray-700`} />
           ) : (
             <div className={`text-gray-700`}>{selectedOption?.label}</div>
           )}

@@ -1,10 +1,11 @@
 import { Eye } from "lucide-react";
-import type { ColumnType } from "../../../../components/ui/table";
-import type { IOrder } from "../../../../types/models/order";
-import LabelStatus from "../label/status";
+import { formatDate } from "date-fns";
+import type { ColumnType } from "@/components/ui/table";
+import type { IOrder } from "@/types/models/order";
 import { HandleViewDetail } from "../../actions/actions";
-import PriorityLabel from "../label/priority";
-import TechnicianLabel from "../label/technician";
+import TechnicianLabel from "@/components/order/label/technician";
+import LabelStatus from "@/components/order/label/status";
+import PriorityLabel from "@/components/order/label/priority";
 
 const columns = (): ColumnType<IOrder>[] => {
   const { handle } = HandleViewDetail();
@@ -19,19 +20,25 @@ const columns = (): ColumnType<IOrder>[] => {
     },
     {
       header: "Técnico",
-      cell: (row) => <TechnicianLabel {...row.technician} />,
+      cell: (row) => <TechnicianLabel value={row.technician} />,
     },
     {
       header: "Estado",
-      cell: (row) => <LabelStatus status={row.status} />,
+      cell: (row) => <LabelStatus value={row.status} />,
     },
     {
       header: "Prioridad",
-      cell: (row) => <PriorityLabel priority={row.priority} />,
+      cell: (row) => <PriorityLabel value={row.priority} />,
+    },
+    {
+      header: "Creado En",
+      cell: (row) => String(formatDate(new Date(row.createdAt), "dd/MM/yyyy")),
     },
     {
       header: "",
-      cell: (row) => <Eye onClick={() => handle(row.id)} />,
+      cell: (row) => (
+        <Eye onClick={() => handle(row.id)} className="size-4 text-gray-500" />
+      ),
     },
   ];
 };

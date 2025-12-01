@@ -1,9 +1,9 @@
-import type { SelectOption } from "../../../components/ui/select";
-import { OrderStatusLabels } from "../../../constants/order";
+import type { SelectOption } from "@/components/ui/select";
+import { OrderStatusLabels } from "@/constants/order";
+
 
 type StatusType = keyof typeof OrderStatusLabels;
 type StatusOptionValue = StatusType | null;
-
 interface ViewOption extends SelectOption<StatusOptionValue> {
   value: StatusOptionValue;
 }
@@ -14,5 +14,3 @@ export const statusOptions: ViewOption[] = [
     label: OrderStatusLabels[key],
   })),
 ];
-
-

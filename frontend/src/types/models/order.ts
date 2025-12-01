@@ -1,3 +1,5 @@
+import type { Itechnician } from "./technician";
+
 export const IOrderStatus = {
   pending: "pending",
   in_progress: "in_progress",
@@ -25,7 +27,7 @@ export interface IOrder {
   description: string;
   client: string;
   technicianId?: number;
-  technician?: { name: string };
+  technician?: Itechnician;
   status: keyof typeof IOrderStatus;
   priority: keyof typeof IOrderPriority;
   createdAt: Date;

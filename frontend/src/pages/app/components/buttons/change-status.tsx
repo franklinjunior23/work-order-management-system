@@ -1,7 +1,7 @@
-import { Select } from "../../../components/ui/select";
-import { OrderStatusLabels } from "../../../constants/order";
-import { useAppDispatch } from "../../../redux";
-import { updateStatusOrder } from "../../../redux/order/orderThunks";
+import { Select } from "../../../../components/ui/select";
+import { OrderStatusLabels } from "../../../../constants/order";
+import { useAppDispatch } from "../../../../redux";
+import { updateStatusOrder } from "../../../../redux/order/orderThunks";
 
 interface ChangeStatusProps {
   value: keyof typeof OrderStatusLabels;

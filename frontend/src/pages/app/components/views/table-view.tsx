@@ -1,9 +1,8 @@
 import { useAppSelector } from "../../../../redux";
-
 import { useMemo } from "react";
-import { useFilters } from "../../store/useFilter";
-import { DataTable } from "../../../../components/ui/table";
 import columns from "./columns";
+import { useFilters } from "../../store/useFilter";
+import { DataTable } from "@/components/ui/table";
 
 export default function ListTable() {
   const { fetchLoading, fetchError, orders } = useAppSelector(
